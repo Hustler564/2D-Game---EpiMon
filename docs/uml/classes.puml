@@ -1,0 +1,198 @@
+@startuml classes
+title EpiMon - diagramme de classes (logique du jeu)
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+package "model.entities" {
+  abstract class Entity {
+    # x : float
+    # y : float
+    + setPosition(x, y)
+    + collidesWith(other) : boolean
+  }
+  abstract class LivingEntity {
+    # hp : int
+    # maxHp : int
+    + takeDamage(amount)
+    + heal(amount)
+    + isAlive() : boolean
+  }
+  abstract class Fighter {
+    # name : String
+    # attack : int
+    # defense : int
+    # speed : int
+    # level : int
+    # xp : int
+    + addSkill(skill)
+    + isFasterThan(other) : boolean
+    + gainXp(amount) : int
+    + levelUp()
+  }
+  class EpiMon
+  class Player {
+    - name : String
+    - activeIndex : int
+    + addToTeam(fighter)
+    + getActiveFighter() : Fighter
+    + setActiveFighter(index)
+    + hasFighterAlive() : boolean
+    + healTeam()
+  }
+  abstract class Enemy {
+    # xpReward : int
+    + chooseMove(target) : Skill
+    + setAIStrategy(strategy)
+    + isBoss() : boolean
+  }
+  class WildBug
+  class PedagoBoss {
+    - phase : int
+    + takeDamage(amount)
+    + isBoss() : boolean
+  }
+  class EntityFactory <<Factory>> {
+    + {static} createStarter(id) : EpiMon
+    + {static} createEnemy(type, level, x, y) : Enemy
+  }
+}
+
+package "model.ai" {
+  interface AIStrategy <<Strategy>> {
+    + selectSkill(self, target) : Skill
+  }
+  class AggressiveAI
+  class RandomVibeAI
+  class SaboteurAI
+}
+
+package "model.battle" {
+  class Battle {
+    + attack(skill) : List<BattleMessage>
+    + useItem(itemId) : List<BattleMessage>
+    + capture() : List<BattleMessage>
+    + switchTo(index) : List<BattleMessage>
+    + mustSwitch() : boolean
+    + flee() : List<BattleMessage>
+    + {static} computeDamage(attacker, defender, skill) : int
+    + {static} captureChance(enemy) : int
+    + getResult() : BattleResult
+  }
+  class Skill {
+    - name : String
+    - power : int
+    - accuracy : int
+  }
+  enum TechType {
+    BACKEND
+    FRONTEND
+    GIT_NETWORK
+    VIBE_CODE
+    + getMultiplierAgainst(other) : double
+    + isStrongAgainst(other) : boolean
+    + isWeakAgainst(other) : boolean
+  }
+  note bottom of TechType
+    Backend bat Frontend,
+    Frontend bat Git / Réseau,
+    Git / Réseau bat Backend.
+    Vibe Code est neutre.
+  end note
+  enum BattleResult {
+    ONGOING
+    VICTORY
+    CAPTURED
+    DEFEAT
+    FLED
+  }
+  class BattleMessage <<record>> {
+    text : String
+    playerHp : int
+    enemyHp : int
+  }
+}
+
+package "model.items" {
+  abstract class Item {
+    - id : String
+    - name : String
+    + {abstract} canUse(target) : boolean
+    + {abstract} use(target) : String
+  }
+  class HealingItem {
+    - healAmount : int
+  }
+  class BoostItem {
+    - attackBonus : int
+    - defenseBonus : int
+  }
+  class CaptureItem
+  class Inventory {
+    - quantities : Map<String, Integer>
+    + add(itemId)
+    + canUse(itemId, target) : boolean
+    + use(itemId, target) : String
+    + remove(itemId)
+  }
+  class ItemFactory <<Factory>> {
+    + {static} create(id) : Item
+  }
+}
+
+package "model.game" {
+  class GameSession {
+    + recordVictory(key, enemy)
+    + pickItem(key, itemId) : boolean
+    + isWon() : boolean
+    + isLost() : boolean
+  }
+}
+
+package "model.map" {
+  class Door
+  class ItemPickup
+  class Npc {
+    - name : String
+    - healer : boolean
+    + talkTo(player) : String
+  }
+}
+
+Entity <|-- LivingEntity
+LivingEntity <|-- Fighter
+Fighter <|-- EpiMon
+Entity <|-- Player
+Fighter <|-- Enemy
+Enemy <|-- WildBug
+Enemy <|-- PedagoBoss
+Entity <|-- Door
+Entity <|-- ItemPickup
+Entity <|-- Npc
+
+AIStrategy <|.. AggressiveAI
+AIStrategy <|.. RandomVibeAI
+AIStrategy <|.. SaboteurAI
+Enemy o--> "1" AIStrategy : délègue le choix
+
+Fighter "1" *--> "0..4" Skill
+Skill --> TechType
+Fighter --> TechType
+
+Item <|-- HealingItem
+Item <|-- BoostItem
+Item <|-- CaptureItem
+Player "1" *--> "1" Inventory
+Player "1" o--> "0..6" Fighter : équipe
+Inventory ..> ItemFactory
+ItemFactory ..> Item : crée
+
+EntityFactory ..> EpiMon : crée
+EntityFactory ..> Enemy : crée
+
+Battle --> Player
+Battle --> Enemy
+Battle ..> BattleMessage : renvoie
+Battle --> BattleResult
+GameSession "1" *--> "1" Player
+@enduml

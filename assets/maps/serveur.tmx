@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="48" height="32" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="34">
+ <imagelayer id="1" name="Background">
+  <image source="Map_Design/serveur.png" width="1536" height="1024"/>
+ </imagelayer>
+ <objectgroup id="2" name="Collision">
+  <object id="1" x="894.936" y="927.557" width="35.4571" height="95.0249"/>
+  <object id="2" x="599.934" y="926.139" width="38.2936" height="96.4432"/>
+  <object id="3" x="5.67313" y="546.039" width="41.1302" height="472.288"/>
+  <object id="4" x="5.67313" y="24.1108" width="45.385" height="402.792"/>
+  <object id="5" x="49.6399" y="69.4958" width="102.116" height="178.704"/>
+  <object id="6" x="177.285" y="38.2936" width="449.596" height="99.2798"/>
+  <object id="7" x="928.975" y="39.7119" width="442.504" height="96.4432"/>
+  <object id="8" x="51.0582" y="972.942" width="547.457" height="48.2216"/>
+  <object id="9" x="894.936" y="971.524" width="639.645" height="49.6399"/>
+  <object id="10" x="1487.78" y="588.587" width="42.5485" height="378.681"/>
+  <object id="11" x="1487.78" y="69.4958" width="41.1302" height="399.956"/>
+  <object id="12" x="639.645" y="36.8753" width="282.238" height="191.468"/>
+  <object id="13" x="150" y="140" width="1248" height="128"/>
+  <object id="14" x="1404" y="96" width="84" height="172"/>
+  <object id="15" x="153" y="318" width="336" height="110"/>
+  <object id="16" x="597" y="318" width="336" height="110"/>
+  <object id="17" x="1041" y="318" width="336" height="110"/>
+  <object id="18" x="153" y="502" width="336" height="110"/>
+  <object id="19" x="1041" y="502" width="336" height="110"/>
+  <object id="20" x="153" y="686" width="336" height="110"/>
+  <object id="21" x="1041" y="686" width="336" height="110"/>
+  <object id="22" x="664" y="480" width="208" height="148"/>
+  <object id="23" x="1488" y="469" width="48" height="120"/>
+ </objectgroup>
+ <objectgroup id="3" name="Objects">
+    <object id="24" name="door_soutenance" type="door" x="0" y="427" width="90" height="119">
+   <properties>
+    <property name="target" value="soutenance.tmx"/>
+    <property name="spawn" value="door_serveur"/>
+   </properties>
+  </object>
+  <object id="25" name="door_sortie" type="door" x="638" y="900" width="257" height="124">
+   <properties>
+    <property name="target" value="cour.tmx"/>
+    <property name="spawn" value="door_marie_curie"/>
+   </properties>
+  </object>
+  <object id="26" name="boss_pedago" type="enemy" x="756" y="720" width="24" height="28">
+   <properties>
+    <property name="enemy" value="pedago"/>
+   </properties>
+  </object>
+  <object id="28" name="item_cafe_serveur" type="item" x="201" y="640" width="24" height="24">
+   <properties>
+    <property name="item" value="cafe"/>
+   </properties>
+  </object>
+  <object id="29" name="item_cable_serveur" type="item" x="1301" y="280" width="24" height="24">
+   <properties>
+    <property name="item" value="cable_rj45"/>
+   </properties>
+  </object>
+  <object id="32" name="item_super_cafe_serveur" type="item" x="761" y="280" width="24" height="24">
+   <properties>
+    <property name="item" value="super_cafe"/>
+   </properties>
+  </object>
+  <object id="33" name="enemy_kernel_panic" type="enemy" x="513" y="300" width="24" height="28">
+   <properties>
+    <property name="enemy" value="kernel_panic"/>
+    <property name="level" type="int" value="5"/>
+   </properties>
+  </object>
+ </objectgroup>
+</map>

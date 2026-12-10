@@ -1,0 +1,11 @@
+#!/bin/sh
+# Hook Git "pre-push" : lance les tests avant chaque push.
+# Si un test echoue ou si la couverture passe sous 80 %, le push est annule.
+# A activer une fois par ordinateur : git config core.hooksPath .githooks
+
+echo "Tests avant le push (gradlew check)..."
+if ! ./gradlew check --console=plain; then
+    echo "Tests en echec : push annule."
+    exit 1
+fi
+echo "Tests reussis."

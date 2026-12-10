@@ -1,0 +1,28 @@
+@startuml ecrans
+title EpiMon - les écrans du jeu (pattern State de LibGDX)
+skinparam shadowing false
+hide empty description
+
+[*] --> Menu
+Menu : MainMenuScreen
+Intro : IntroScreen
+Choix : StarterScreen
+Exploration : ExplorationScreen
+Combat : BattleScreen
+Victoire : EndScreen (victoire)
+Defaite : EndScreen (défaite)
+
+Menu --> Intro : Nouvelle partie
+Intro --> Choix : Entrée
+Choix --> Exploration : EpiMon choisi
+Exploration --> Combat : le joueur touche un EpiMon
+Combat --> Exploration : EpiMon battu, capturé ou fuite
+Combat --> Victoire : Le Pédago de ouf est battu
+Combat --> Defaite : toute l'équipe est K.O.
+Exploration --> Menu : Échap
+Victoire --> Intro : Rejouer
+Defaite --> Intro : Rejouer
+Victoire --> Menu : Menu principal
+Defaite --> Menu : Menu principal
+Menu --> [*] : Quitter
+@enduml

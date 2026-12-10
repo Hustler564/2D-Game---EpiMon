@@ -1,0 +1,40 @@
+@startuml sequence-combat
+title EpiMon - un tour de combat (l'EpiMon du joueur attaque, il est le plus rapide)
+skinparam shadowing false
+actor Joueur
+participant BattleScreen
+participant Battle
+participant "EpiMon actif" as Player
+participant Enemy
+participant AIStrategy
+
+Joueur -> BattleScreen : choisit une compétence
+BattleScreen -> Battle : attack(skill)
+Battle -> Enemy : isFasterThan(actif)
+Enemy --> Battle : false
+
+group L'EpiMon du joueur attaque
+  Battle -> Battle : computeDamage(actif, enemy, skill)
+  Battle -> Enemy : takeDamage(dégâts)
+end
+
+alt l'ennemi est encore en vie
+  Battle -> Enemy : chooseMove(actif)
+  Enemy -> AIStrategy : selectSkill(enemy, actif)
+  AIStrategy --> Enemy : compétence choisie
+  Enemy --> Battle : compétence
+  Battle -> Battle : computeDamage(enemy, actif, compétence)
+  Battle -> Player : takeDamage(dégâts)
+else l'ennemi est K.O.
+  Battle -> Player : gainXp(xpReward)
+  note right of Battle : résultat = VICTORY
+end
+
+Battle --> BattleScreen : List<BattleMessage>
+BattleScreen --> Joueur : affiche les messages un par un
+
+opt le combat est terminé
+  BattleScreen -> EpiMonGame : endBattle(résultat)
+  EpiMonGame -> GameSession : recordVictory(clé, enemy)
+end
+@enduml
